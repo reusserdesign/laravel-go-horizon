@@ -8,7 +8,6 @@ import (
 	"io/fs"
 	"sync"
 
-	laravel "go.laravel.com"
 	"go.laravel.com/vite"
 	"go.laravel.com/web"
 )
@@ -44,7 +43,6 @@ type page struct {
 	Light, Dark, App       template.CSS
 	Script                 template.JS
 	Variables              template.JS
-	IsDownForMaintenance   bool
 }
 
 // home serves the dashboard, a single-page application, on every path
@@ -63,14 +61,13 @@ func home(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 	p := page{
-		Name:                 in.cfg.Name,
-		Nonce:                vite.CSPNonce(r),
-		Light:                template.CSS(files["styles.css"]),
-		Dark:                 template.CSS(files["styles-dark.css"]),
-		App:                  template.CSS(files["app.css"]),
-		Script:               template.JS(files["app.js"]),
-		Variables:            template.JS(variables),
-		IsDownForMaintenance: laravel.IsDownForMaintenance(r),
+		Name:      in.cfg.Name,
+		Nonce:     vite.CSPNonce(r),
+		Light:     template.CSS(files["styles.css"]),
+		Dark:      template.CSS(files["styles-dark.css"]),
+		App:       template.CSS(files["app.css"]),
+		Script:    template.JS(files["app.js"]),
+		Variables: template.JS(variables),
 	}
 	if r.HasSession() {
 		p.CSRFToken = r.Session().Token()
