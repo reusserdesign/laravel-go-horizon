@@ -1,6 +1,7 @@
 package horizon
 
 import (
+	"context"
 	"crypto/md5"
 	"encoding/hex"
 	"fmt"
@@ -37,7 +38,7 @@ func (n longWaitNotification) line() string {
 }
 
 // Messages returns the notification's email, Slack message, and text.
-func (n longWaitNotification) Messages(routes notification.Routes) (notification.Messages, error) {
+func (n longWaitNotification) Messages(_ context.Context, routes notification.Routes) (notification.Messages, error) {
 	subject := "Long Queue Wait Detected"
 	if n.name != "" {
 		subject = n.name + ": " + subject

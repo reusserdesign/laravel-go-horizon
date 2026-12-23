@@ -17,7 +17,7 @@ It is a port of [`laravel/horizon`](https://github.com/laravel/horizon), written
 go get github.com/reusserdesign/laravel-go-horizon
 ```
 
-It needs `go.laravel.com` v0.4.0 and Go 1.27.
+It needs `go.laravel.com` v0.5.0 and Go 1.27.
 
 ## Set up
 
